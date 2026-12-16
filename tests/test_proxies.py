@@ -64,7 +64,7 @@ class TestProxiesDict:
 
     def test_socks5_protocol(self):
         url = proxyhat_proxies(username="ph-1", password="pw", protocol="socks5")["http"]
-        assert url.startswith("socks5://")
+        assert url.startswith("socks5h://")
         assert "@gate.proxyhat.com:1080" in url
 
 

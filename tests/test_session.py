@@ -60,7 +60,7 @@ class TestSessionProxies:
             sticky="1h",
         ) as s:
             url = s.proxies["http"]
-            assert url.startswith("socks5://ph-1-country-de")
+            assert url.startswith("socks5h://ph-1-country-de")
             assert "-region-berlin" in url and "-city-berlin" in url
             assert "-filter-high" in url and "-ttl-1h" in url
             assert "@gate.proxyhat.com:1080" in url

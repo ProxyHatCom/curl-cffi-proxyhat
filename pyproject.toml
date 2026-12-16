@@ -33,7 +33,7 @@ classifiers = [
     "Topic :: Internet :: WWW/HTTP",
     "Topic :: Internet :: Proxy Servers",
 ]
-dependencies = ["proxyhat>=0.2.0,<0.3", "curl_cffi>=0.6,<1.0"]
+dependencies = ["proxyhat>=0.3.0,<0.4", "curl_cffi>=0.6,<1.0"]
 
 [project.urls]
 Homepage = "https://proxyhat.com"
