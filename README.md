@@ -13,7 +13,7 @@ Route [curl_cffi](https://github.com/lexiforest/curl_cffi) requests through [Pro
 
 ## Why
 
-`curl_cffi` already wins half the anti-bot fight: it impersonates a real browser's TLS/JA3 and HTTP2 fingerprint, so servers see Chrome or Safari instead of Python. The other half is the exit IP — a datacenter address gives you away no matter how good the fingerprint is. This package plugs ProxyHat's residential IPs (50M+ across 148+ countries) into curl_cffi so the fingerprint *and* the IP both look like a real user. One pinned residential IP per session by default, so cookies and TLS stay coherent. No fork, no boilerplate.
+`curl_cffi` already wins half the anti-bot fight: it impersonates a real browser's TLS/JA3 and HTTP2 fingerprint, so servers see Chrome or Safari instead of Python. The other half is the exit IP — a datacenter address gives you away no matter how good the fingerprint is. This package plugs ProxyHat's residential IPs (50M+ across 195+ countries) into curl_cffi so the fingerprint *and* the IP both look like a real user. One pinned residential IP per session by default, so cookies and TLS stay coherent. No fork, no boilerplate.
 
 ## Install
 
@@ -68,7 +68,7 @@ ProxyHatSession(
     protocol="http",       # or "socks5"
     country="us",          # ISO code or "any" (default)
     region="california",
-    city="new_york",
+    city="los_angeles",
     filter="high",         # AI IP-quality tier
     sticky="30m",          # session lifetime (default); sticky=False rotates every request
     impersonate="chrome",  # any curl_cffi browser target; default "chrome", None disables
@@ -95,6 +95,14 @@ Set a custom lifetime with `sticky="2h"`.
 ## How it works
 
 `ProxyHatSession` resolves your gateway credentials (via the official [`proxyhat`](https://pypi.org/project/proxyhat/) SDK — an API key auto-picks an active sub-user, or pass `username`/`password`), then builds a ProxyHat connection URL with the SDK's targeting grammar (`http://<user>-country-us-sid-<id>-ttl-30m:<pass>@gate.proxyhat.com:8080`) and hands `proxies={"http": url, "https": url}` plus your `impersonate` choice to `curl_cffi.requests.Session`. From there it *is* a curl_cffi session: it speaks the impersonated browser handshake over ProxyHat's residential exit. A sticky username pins one IP; a rotating one makes the gateway hand out a fresh IP per connection. `proxyhat_proxies(...)` builds the same dict for a bare `curl_cffi.get(...)` when you don't need a session.
+
+## Parallel use
+
+A sticky `sid` pins one exit IP, and one `sid` saturates at roughly 4-5 parallel tunnels — past that the gateway starts refusing connections. Every `ProxyHatSession` / `ProxyHatAsyncSession` mints its own `sid`, so use one session per worker instead of fanning dozens of concurrent requests through one. For bulk scraping, `sticky=False` rotates to a fresh IP per request.
+
+## Docs
+
+Full gateway reference (username grammar, ports, sticky vs rotating, city needs region): <https://docs.proxyhat.com/connecting>. Agent-oriented notes: [AGENTS.md](AGENTS.md).
 
 ## License
 

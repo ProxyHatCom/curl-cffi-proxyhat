@@ -29,7 +29,7 @@ from typing import Any
 from curl_cffi.requests import Session
 from proxyhat import build_connection_url
 
-from curl_cffi_proxyhat._resolve import resolve_credentials
+from curl_cffi_proxyhat._resolve import require_region_for_city, resolve_credentials
 
 # Sticky by default: pin one residential IP for the session so a scraper's
 # cookies and TLS fingerprint stay consistent across requests.
@@ -68,6 +68,7 @@ def proxyhat_proxies(
         password=password,
         sub_user=sub_user,
     )
+    require_region_for_city(region, city)
     url = build_connection_url(
         username=user,
         password=pw,
