@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "curl-cffi-proxyhat"
-version = "0.1.2"
+version = "0.2.0"
 description = "ProxyHat residential proxies for curl_cffi — TLS/JA3 browser impersonation with sticky sessions, geo-targeting and rotation."
 readme = "README.md"
 license = "MIT"
